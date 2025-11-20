@@ -5,6 +5,7 @@
   <title>2048</title>
 
   <link href="style/main.css" rel="stylesheet" type="text/css">
+  <link href="style/events.css" rel="stylesheet" type="text/css">
   <link rel="shortcut icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="meta/apple-touch-icon.png">
   <link rel="apple-touch-startup-image" href="meta/apple-touch-startup-image-640x1096.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2)"> <!-- iPhone 5+ -->
@@ -31,13 +32,44 @@
       <a class="restart-button">New Game</a>
     </div>
 
+    <div class="game-mode-selector" id="gameModeSelector">
+      <h2>Choose Game Mode</h2>
+      <div class="mode-buttons">
+        <button class="mode-button" data-mode="normal">Normal</button>
+        <button class="mode-button" data-mode="event">Event Mode</button>
+        <button class="mode-button" data-mode="doom">Doom Mode</button>
+      </div>
+    </div>
+
+    <div class="event-container" id="eventContainer">
+      <div class="event-message" id="eventMessage"></div>
+    </div>
+
+    <div class="frozen-indicator" id="frozenIndicator"></div>
+
+    <div class="forbidden-direction" id="forbiddenDirection"></div>
+
+    <div class="gravity-reverse" id="gravityReverse"></div>
+
+    <div class="lucky-shield" id="luckyShield"></div>
+
     <div class="game-container">
       <div class="game-message">
         <p></p>
+        <div class="event-log" id="eventLog"></div>
         <div class="lower">
 	        <a class="keep-playing-button">Keep going</a>
           <a class="retry-button">Try again</a>
+          <a class="leaderboard-button" id="leaderboardButton">Leaderboard</a>
         </div>
+      </div>
+
+      <div class="leaderboard" id="leaderboard">
+        <div class="leaderboard-header">
+          <h2>Leaderboard</h2>
+          <button class="close-leaderboard" id="closeLeaderboard">×</button>
+        </div>
+        <div class="leaderboard-content" id="leaderboardContent"></div>
       </div>
 
       <div class="grid-container">
@@ -69,6 +101,24 @@
 
       <div class="tile-container">
 
+      </div>
+
+      <div class="freeze-selector" id="freezeSelector">
+        <h3>Freeze a Row or Column</h3>
+        <div class="freeze-buttons">
+          <div class="row-buttons">
+            <button class="freeze-button" data-type="row" data-index="0">Row 1</button>
+            <button class="freeze-button" data-type="row" data-index="1">Row 2</button>
+            <button class="freeze-button" data-type="row" data-index="2">Row 3</button>
+            <button class="freeze-button" data-type="row" data-index="3">Row 4</button>
+          </div>
+          <div class="column-buttons">
+            <button class="freeze-button" data-type="column" data-index="0">Column 1</button>
+            <button class="freeze-button" data-type="column" data-index="1">Column 2</button>
+            <button class="freeze-button" data-type="column" data-index="2">Column 3</button>
+            <button class="freeze-button" data-type="column" data-index="3">Column 4</button>
+          </div>
+        </div>
       </div>
     </div>
 

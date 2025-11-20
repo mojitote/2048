@@ -21,6 +21,7 @@ window.fakeStorage = {
 function LocalStorageManager() {
   this.bestScoreKey     = "bestScore";
   this.gameStateKey     = "gameState";
+  this.leaderboardKey   = "leaderboard";
 
   var supported = this.localStorageSupported();
   this.storage = supported ? window.localStorage : window.fakeStorage;
@@ -60,4 +61,18 @@ LocalStorageManager.prototype.setGameState = function (gameState) {
 
 LocalStorageManager.prototype.clearGameState = function () {
   this.storage.removeItem(this.gameStateKey);
+};
+
+// Leaderboard getters/setters
+LocalStorageManager.prototype.getLeaderboard = function () {
+  var leaderboardJSON = this.storage.getItem(this.leaderboardKey);
+  return leaderboardJSON ? JSON.parse(leaderboardJSON) : null;
+};
+
+LocalStorageManager.prototype.setLeaderboard = function (leaderboard) {
+  this.storage.setItem(this.leaderboardKey, JSON.stringify(leaderboard));
+};
+
+LocalStorageManager.prototype.clearLeaderboard = function () {
+  this.storage.removeItem(this.leaderboardKey);
 };
